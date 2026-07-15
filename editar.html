@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Cliente</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        .container { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #f0ad4e; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #ec971f; }
+        h2 { text-align: center; color: #333; }
+        .cancelar { display: block; text-align: center; margin-top: 10px; color: #0366d6; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Editar Cliente</h2>
+        <form action="/actualizar/{{ cliente['id'] }}" method="POST">
+            <label>Nombre:</label>
+            <input type="text" name="nombre" value="{{ cliente['nombre'] }}" required>
+            
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ cliente['email'] }}" required>
+            
+            <label>Teléfono:</label>
+            <input type="text" name="telefono" value="{{ cliente['telefono'] }}" required>
+            
+            <button type="submit">Actualizar Cliente</button>
+        </form>
+        <a href="/" class="cancelar">← Cancelar y volver</a>
+    </div>
+
+</body>
+</html>

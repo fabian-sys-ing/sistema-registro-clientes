@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Clientes</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        .container { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #2ea44f; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #2c974b; }
+        h2 { text-align: center; color: #333; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Registrar Nuevo Cliente</h2>
+        <!-- El formulario envía los datos a la ruta /guardar -->
+        <form action="/guardar" method="POST">
+            <label>Nombre:</label>
+            <input type="text" name="nombre" required placeholder="Ej. Juan Pérez">
+            
+            <label>Email:</label>
+            <input type="email" name="email" required placeholder="Ej. juan@correo.com">
+            
+            <label>Teléfono:</label>
+            <input type="text" name="telefono" required placeholder="Ej. 3001234567">
+            
+            <button type="submit">Guardar Cliente</button>
+        </form>
+        <br>
+        <a href="/" style="text-align:center; display:block; color:#0366d6;"> Volver a la lista</a>    
+    </div>
+
+</body>
+</html>

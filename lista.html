@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Clientes</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #2ea44f; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        h2 { text-align: center; color: #333; }
+        .btn { display: inline-block; padding: 8px 12px; color: white; text-decoration: none; border-radius: 4px; margin: 2px; font-size: 14px; border: none; cursor: pointer; }
+        .btn-nuevo { background: #0366d6; }
+        .btn-editar { background: #f0ad4e; }
+        .btn-eliminar { background: #d9534f; }
+        .btn:hover { opacity: 0.8; }
+        .buscador { display: flex; gap: 10px; margin-bottom: 20px; }
+        .buscador input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        .buscador button { padding: 10px 20px; background: #2ea44f; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .acciones { white-space: nowrap; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Clientes Registrados</h2>
+        
+        <!-- BUSCADOR -->
+        <form class="buscador" action="/" method="GET">
+            <input type="text" name="q" value="{{ busqueda }}" placeholder="Buscar por nombre...">
+            <button type="submit">Buscar</button>
+            {% if busqueda %}
+                <a href="/" class="btn" style="background: #6c757d;">Limpiar</a>
+            {% endif %}
+        </form>
+
+        <a href="/formulario" class="btn btn-nuevo">+ Registrar nuevo cliente</a>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cliente in clientes %}
+                <tr>
+                    <td>{{ cliente['id'] }}</td>
+                    <td>{{ cliente['nombre'] }}</td>
+                    <td>{{ cliente['email'] }}</td>
+                    <td>{{ cliente['telefono'] }}</td>
+                    <td class="acciones">
+                        <a href="/editar/{{ cliente['id'] }}" class="btn btn-editar">Editar</a>
+                        <a href="/eliminar/{{ cliente['id'] }}" class="btn btn-eliminar" onclick="return confirm('¿Seguro que deseas eliminar este cliente?')">Eliminar</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align:center; color: #999;">No hay clientes registrados</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
